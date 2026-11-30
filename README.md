@@ -23,6 +23,20 @@ Do the labs in order: each one builds on the code you changed in the previous on
 
 New to the code? The [app overview](docs/APP-OVERVIEW.md) has a one-line summary of every file and function.
 
+## Own machine
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.12 or later. From the repository root, run:
+
+```bash
+uv sync
+uv run flask --app run init-db
+uv run flask --app run seed
+uv run flask --app run run --debug
+uv run pytest
+```
+
+`init-db` drops and recreates the app's database tables. The development server runs in the foreground, so open a second terminal to run `uv run pytest` while it is running. Stop the server with Ctrl+C when finished.
+
 ## How each lab works
 
 - **Worked example:** follow the steps exactly. You will see the technique applied to one defect.
