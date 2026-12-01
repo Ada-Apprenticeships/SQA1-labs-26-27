@@ -7,7 +7,7 @@ from sqlalchemy import text
 
 from .auth import login_required
 from .extensions import db
-from .models import Booking, Event
+from .models import Booking, Event, utcnow
 
 bp = Blueprint("bookings", __name__)
 
@@ -20,6 +20,10 @@ def book(event_id):
     event = db.get_or_404(Event, event_id)
     party_size = int(request.form.get("party_size", 1))
     note = request.form.get("note", "")
+
+    if event.starts_at < utcnow():
+        flash("Sorry, this event has already started.")
+        return redirect(url_for("events.view", event_id=event_id))
 
     if party_size > MAX_PARTY:
         flash(f"You can book at most {MAX_PARTY} places.")
