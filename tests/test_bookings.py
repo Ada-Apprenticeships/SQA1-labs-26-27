@@ -26,3 +26,11 @@ def test_cancel_booking(client, alice, event):
     booking = Booking.query.first()
     response = client.post(f"/bookings/{booking.id}/cancel")
     assert response.status_code == 302
+
+
+def test_more_than_1_booking_per_user(client, alice, event):
+    login(client, "alice")
+    client.post(f"/events/{event.id}/book", data={"party_size": "1"})
+    response = client.post(f"/events/{event.id}/book", data={"party_size": "1"}) 
+    assert "You have already booked this event." in response.get_data(as_text=True)
+    assert Booking.query.count() == 1
