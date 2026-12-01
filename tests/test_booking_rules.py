@@ -14,3 +14,7 @@ def test_valid_booking_has_no_error():
 def test_full_event_is_rejected():
     # Capacity 5, already full with one booking of 5: booking 1 more should be rejected
     assert booking_error(5, [5], 1) is not None
+
+
+def test_party_size_of_one_is_allowed():
+    assert booking_error(10, [], 1) is None
