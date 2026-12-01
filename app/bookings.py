@@ -25,6 +25,10 @@ def book(event_id):
         flash(f"You can book at most {MAX_PARTY} places.")
         return redirect(url_for("events.view", event_id=event_id))
 
+    if Booking.query.filter_by(event_id=event_id, user_id=g.user.id).first():
+        flash("You have already booked this event.")
+        return "You have already booked this event.", 400
+
     # Work out how many places are left
     booked = 0
     for b in event.bookings:
