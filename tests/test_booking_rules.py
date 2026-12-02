@@ -18,3 +18,8 @@ def test_full_event_is_rejected():
 
 def test_party_size_of_one_is_allowed():
     assert booking_error(10, [], 1) is None
+
+
+def test_zero_places_is_rejected_with_message():
+    # Boundary: 0 is the largest value below the minimum of 1
+    assert booking_error(10, [], 0) == "Please book at least one place."
