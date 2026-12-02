@@ -23,3 +23,18 @@ def test_party_size_of_one_is_allowed():
 def test_zero_places_is_rejected_with_message():
     # Boundary: 0 is the largest value below the minimum of 1
     assert booking_error(10, [], 0) == "Please book at least one place."
+
+
+def test_party_of_max_size_is_allowed():
+    # Boundary: exactly the maximum (4) is allowed
+    assert booking_error(10, [], 4) is None
+
+
+def test_party_over_max_is_rejected_with_message():
+    # Boundary: one above the maximum is rejected, with the exact message
+    assert booking_error(10, [], 5) == "You can book at most 4 places."
+
+
+def test_custom_max_party_is_respected():
+    # max_party is a parameter, so test a non-default value too
+    assert booking_error(10, [], 3, max_party=2) == "You can book at most 2 places."
