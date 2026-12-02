@@ -38,3 +38,13 @@ def test_party_over_max_is_rejected_with_message():
 def test_custom_max_party_is_respected():
     # max_party is a parameter, so test a non-default value too
     assert booking_error(10, [], 3, max_party=2) == "You can book at most 2 places."
+
+
+def test_booking_that_exactly_fills_event_is_allowed():
+    # Boundary: capacity 5 with 3 booked leaves 2, so booking 2 is allowed
+    assert booking_error(5, [3], 2) is None
+
+
+def test_booking_one_over_remaining_is_rejected_with_message():
+    # Boundary: capacity 5 with 3 booked leaves 2, so booking 3 is rejected
+    assert booking_error(5, [3], 3) == "Sorry, there are not enough places left."
