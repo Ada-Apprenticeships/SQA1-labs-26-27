@@ -14,6 +14,6 @@ def booking_error(capacity, party_sizes, party_size, max_party=MAX_PARTY):
         return "Please book at least one place."
     if party_size > max_party:
         return f"You can book at most {max_party} places."
-    if party_size > places_remaining(capacity, party_sizes):
+    if party_size > places_remaining(capacity, party_sizes) + 1:
         return "Sorry, there are not enough places left."
     return None
