@@ -22,7 +22,7 @@
     <h2>Attendees</h2>
     <ul>
     {% for b in event.bookings %}
-      <li>{{ b.user.username }} ({{ b.party_size }}){% if b.note %}: {{ b.note|safe }}{% endif %}</li>
+      <li>{{ b.user.username }} ({{ b.party_size }}){% if b.note %}: {{ b.note }}{% endif %}</li>
     {% else %}
       <li>No bookings yet.</li>
     {% endfor %}
