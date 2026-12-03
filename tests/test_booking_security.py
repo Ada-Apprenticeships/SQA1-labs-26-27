@@ -25,3 +25,15 @@ def test_user_cannot_cancel_someone_elses_booking(client, alice, bob, event):
 
     assert response.status_code == 403
     assert Booking.query.count() == 1
+
+
+def test_booking_note_is_escaped_for_organiser(client, alice, bob, event):
+    login(client, "bob")
+    client.post(f"/events/{event.id}/book",
+                data={"party_size": "1", "note": "<script>alert(1)</script>"})
+
+    login(client, "alice")
+    response = client.get(f"/events/{event.id}")
+
+    assert b"<script>alert(1)</script>" not in response.data
+    assert b"&lt;script&gt;alert(1)&lt;/script&gt;" in response.data
