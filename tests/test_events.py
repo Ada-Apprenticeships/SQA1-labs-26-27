@@ -9,8 +9,16 @@ def test_index_lists_upcoming_events(client, event):
 
 
 def test_index_hides_past_events(client, alice):
-    db.session.add(Event(title="Old Event", description="x", location="y",
-                         starts_at=utcnow() - timedelta(days=1), capacity=5, organiser=alice))
+    db.session.add(
+        Event(
+            title="Old Event",
+            description="x",
+            location="y",
+            starts_at=utcnow() - timedelta(days=1),
+            capacity=5,
+            organiser=alice,
+        )
+    )
     db.session.commit()
     assert b"Old Event" not in client.get("/").data
 

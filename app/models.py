@@ -1,4 +1,5 @@
 """Database models."""
+
 from datetime import datetime, timezone
 
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -32,8 +33,7 @@ class Event(db.Model):
     capacity = db.Column(db.Integer, nullable=False)
     organiser_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
     organiser = db.relationship("User")
-    bookings = db.relationship("Booking", back_populates="event",
-                               cascade="all, delete-orphan")
+    bookings = db.relationship("Booking", back_populates="event", cascade="all, delete-orphan")
 
 
 class Booking(db.Model):
