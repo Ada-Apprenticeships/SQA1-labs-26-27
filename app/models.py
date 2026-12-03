@@ -35,6 +35,12 @@ class Event(db.Model):
     organiser = db.relationship("User")
     bookings = db.relationship("Booking", back_populates="event", cascade="all, delete-orphan")
 
+    @property
+    def places_left(self):
+        from .booking_rules import places_remaining
+
+        return places_remaining(self.capacity, [b.party_size for b in self.bookings])
+
 
 class Booking(db.Model):
     id = db.Column(db.Integer, primary_key=True)
