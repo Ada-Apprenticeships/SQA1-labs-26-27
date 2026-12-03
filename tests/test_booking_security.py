@@ -1,5 +1,6 @@
-from app.models import Booking
 from conftest import login, make_user
+
+from app.models import Booking
 
 
 def test_bookings_filter_is_not_vulnerable_to_sql_injection(client, alice, bob, event):
@@ -29,8 +30,9 @@ def test_user_cannot_cancel_someone_elses_booking(client, alice, bob, event):
 
 def test_booking_note_is_escaped_for_organiser(client, alice, bob, event):
     login(client, "bob")
-    client.post(f"/events/{event.id}/book",
-                data={"party_size": "1", "note": "<script>alert(1)</script>"})
+    client.post(
+        f"/events/{event.id}/book", data={"party_size": "1", "note": "<script>alert(1)</script>"}
+    )
 
     login(client, "alice")
     response = client.get(f"/events/{event.id}")
